@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herbal Lip Balm Project - Group Nisa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Using a web-safe serif font stack close to Times New Roman */
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+        /* Using a sans-serif font for UI elements for better readability */
+        .ui-font {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        }
+        
+        /* Tab styles */
+        .tab-button.active {
+            border-bottom-color: #0d9488; /* teal-600 */
+            color: #0f766e; /* teal-700 */
+            background-color: #f0fdfa; /* teal-50 */
+        }
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        /* Fade-in animation for tab content */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-teal-50 text-gray-800 p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto bg-white shadow-2xl rounded-xl overflow-hidden">
+        
+        <!-- === HEADER === -->
+        <header class="p-8 md:p-12 bg-gradient-to-r from-teal-600 to-cyan-500">
+            
+            <h2 class="text-sm font-light tracking-widest text-teal-200 uppercase ui-font">Grade 7 Beauty Science Mini-Project (SMBP)</h2>
+            <h1 class="text-4xl md:text-5xl font-bold text-white mt-2">Herbal Lip Balm</h1>
+            <p class="text-xl mt-3 text-teal-100 font-light">Master Manual by <span class="font-semibold">Group Nisa</span></p>
+        </header>
+
+        <!-- === TAB NAVIGATION === -->
+        <nav class="flex flex-wrap border-b border-gray-200 bg-white sticky top-0 z-10 ui-font">
+            <button class="tab-button flex-1 p-4 font-semibold text-gray-600 border-b-4 border-transparent hover:bg-gray-50 flex items-center justify-center gap-2 active" data-tab="setup">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M5 4a1 1 0 00-2 0v7.268a2 2 0 000 3.464V16a1 1 0 102 0v-1.268a2 2 0 000-3.464V4zM11 4a1 1 0 10-2 0v1.268a2 2 0 000 3.464V16a1 1 0 102 0V8.732a2 2 0 000-3.464V4zM16 7a1 1 0 10-2 0v.268a2 2 0 000 3.464V16a1 1 0 102 0v-5.268a2 2 0 000-3.464V7z" /></svg>
+                1. Project Planning
+            </button>
+            <button class="tab-button flex-1 p-4 font-semibold text-gray-600 border-b-4 border-transparent hover:bg-gray-50 flex items-center justify-center gap-2" data-tab="materials">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 4a1 1 0 011-1h.01a1 1 0 011 1v.01a1 1 0 01-1 1H8a1 1 0 01-1-1V4zm4 0a1 1 0 011-1h.01a1 1 0 011 1v.01a1 1 0 01-1 1H12a1 1 0 01-1-1V4zm4 0a1 1 0 011-1h.01a1 1 0 011 1v.01a1 1 0 01-1 1H16a1 1 0 01-1-1V4zM7 15a1 1 0 011-1h.01a1 1 0 011 1v.01a1 1 0 01-1 1H8a1 1 0 01-1-1v-.01zm4 0a1 1 0 011-1h.01a1 1 0 011 1v.01a1 1 0 01-1 1H12a1 1 0 01-1-1v-.01zm4 0a1 1 0 011-1h.01a1 1 0 011 1v.01a1 1 0 01-1 1H16a1 1 0 01-1-1v-.01z" clip-rule="evenodd" /></svg>
+                2. Materials & Safety
+            </button>
+            <button class="tab-button flex-1 p-4 font-semibold text-gray-600 border-b-4 border-transparent hover:bg-gray-50 flex items-center justify-center gap-2" data-tab="method">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.414-1.415L11 9.586V6z" clip-rule="evenodd" /></svg>
+                3. Methodology
+            </button>
+            <button class="tab-button flex-1 p-4 font-semibold text-gray-600 border-b-4 border-transparent hover:bg-gray-50 flex items-center justify-center gap-2" data-tab="testing">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" /><path fill-rule="evenodd" d="M4 5a2 2 0 012-2h8a2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm6 1a1 1 0 10-2 0v1.268a2 2 0 000 3.464V14a1 1 0 102 0V9.732a2 2 0 000-3.464V6z" clip-rule="evenodd" /></svg>
+                4. Testing & Evaluation
+            </button>
+        </nav>
+
+        <!-- === TAB CONTENT === -->
+        <div class="p-6 md:p-10">
+
+            <!-- ===================== -->
+            <!-- === PROJECT PLANNING === -->
+            <!-- ===================== -->
+            <div id="setup" class="tab-pane active">
+                <h3 class="text-3xl font-semibold text-teal-800 mb-6">1. Project Planning & Variables</h3>
+
+                <div class="mb-8 p-5 bg-teal-50 border border-teal-200 rounded-lg">
+                    <h4 class="text-xl font-semibold text-teal-900 mb-2 ui-font">Primary Research Question</h4>
+                    <p class="text-lg text-teal-800">"How does the chosen **independent variable** affect the lip balm's **hardness, glide, and stability**?"</p>
+                </div>
+
+                <h4 class="text-xl font-semibold text-gray-700 mb-3 ui-font">A. Variable Selection</h4>
+                <p class="mb-4">You must choose **one** independent variable to test. The recommended starting variable is **Wax %** as it controls hardness and is easy to measure.</p>
+                
+                <h4 class="text-xl font-semibold text-gray-700 mb-3 ui-font">B. Example Batch Plan (per 20g) | Variable: Wax %</h4>
+                <p class="text-base mb-4">Replicate each sample (A, B, C) twice to average your results.</p>
+                <div class="overflow-x-auto rounded-lg border border-gray-200">
+                    <table class="w-full min-w-[600px] text-sm">
+                        <thead class="bg-gray-50 ui-font">
+                            <tr>
+                                <th class="p-3 text-left font-semibold text-gray-600">Sample</th>
+                                <th class="p-3 text-left font-semibold text-gray-600 bg-teal-100">Wax % (g)</th>
+                                <th class="p-3 text-left font-semibold text-gray-600">Oil % (g)</th>
+                                <th class="p-3 text-left font-semibold text-gray-600">Butter % (10%)</th>
+                                <th class="p-3 text-left font-semibold text-gray-600">Vit E % (1.0%)</th>
+                                <th class="p-3 text-left font-semibold text-gray-600">Flavor % (0.5%)</th>
+                                <th class="p-3 text-left font-semibold text-gray-600">Color % (0.5%)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="p-3 font-semibold">A</td>
+                                <td class="p-3 font-semibold bg-teal-50">15% (3.0g)</td>
+                                <td class="p-3">73.0% (14.6g)</td>
+                                <td class="p-3">10% (2.0g)</td>
+                                <td class="p-3">1.0% (0.2g)</td>
+                                <td class="p-3">0.5% (0.1g)</td>
+                                <td class="p-3">0.5% (0.1g)</td>
+                            </tr>
+                             <tr>
+                                <td class="p-3 font-semibold">B</td>
+                                <td class="p-3 font-semibold bg-teal-50">20% (4.0g)</td>
+                                <td class="p-3">68.0% (13.6g)</td>
+                                <td class="p-3">10% (2.0g)</td>
+                                <td class="p-3">1.0% (0.2g)</td>
+                                <td class="p-3">0.5% (0.1g)</td>
+                                <td class="p-3">0.5% (0.1g)</td>
+                            </tr>
+                             <tr>
+                                <td class="p-3 font-semibold">C</td>
+                                <td class="p-3 font-semibold bg-teal-50">25% (5.0g)</td>
+                                <td class="p-3">63.0% (12.6g)</td>
+                                <td class="p-3">10% (2.0g)</td>
+                                <td class="p-3">1.0% (0.2g)</td>
+                                <td class="p-3">0.5% (0.1g)</td>
+                                <td class="p-3">0.5% (0.1g)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                     <p class="p-2 text-xs text-gray-600 bg-gray-50">*Note: Color must be pre-mixed in a small amount of oil before adding.</p>
+                </div>
+            </div>
+
+            <!-- ========================= -->
+            <!-- === MATERIALS & SAFETY === -->
+            <!-- ========================= -->
+            <div id="materials" class="tab-pane">
+                <h3 class="text-3xl font-semibold text-teal-800 mb-6">2. Materials & Safety Guidelines</h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Materials -->
+                    <div>
+                        <h4 class="text-xl font-semibold text-gray-700 mb-3 ui-font">A. Required Materials</h4>
+                        <div class="rounded-lg border border-gray-200 overflow-hidden">
+                            <table class="w-full">
+                                <thead class="bg-gray-50 ui-font">
+                                    <tr>
+                                        <th class="p-3 text-left text-sm font-semibold text-gray-600">Category</th>
+                                        <th class="p-3 text-left text-sm font-semibold text-gray-600">Item & Limits</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr><td class="p-3 font-semibold">Bases</td><td class="p-3">Beeswax, Carrier Oil, Shea Butter (~10%)</td></tr>
+                                    <tr><td class="p-3 font-semibold">Additives</td><td class="p-3">Vitamin E (0.5–1%), Herbal Extracts</td></tr>
+                                    <tr><td class="p-3 font-semibold">Flavor/Scent</td><td class="p-3">Flavor Oil or Lip-Safe EO (≤1%)</td></tr>
+                                    <tr><td class="p-3 font-semibold">Color</td><td class="p-3">Lip-safe Mica Pigment (≤1%)</td></tr>
+                                    <tr><td class="p-3 font-semibold">Equipment</td><td class="p-3">Digital Scale, Double Boiler, Thermometer</td></tr>
+                                    <tr><td class="p-3 font-semibold">Tools</td><td class="p-3">Beaker, Spatula, Lip Tubes, 70% Alcohol</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Safety -->
+                    <div>
+                        <h4 class="text-xl font-semibold text-gray-700 mb-3 ui-font">B. Safety & Hygiene Protocols</h4>
+                        <ul class="space-y-3">
+                            <li class="p-3 bg-red-100 border-l-4 border-red-500 text-red-800 rounded-r-lg">
+                                <span class="font-bold">No Water:</span> **Avoid water-based ingredients** (like aloe gel). Water promotes microbes, causes separation, and requires a preservative.
+                            </li>
+                            <li class="p-3 bg-red-100 border-l-4 border-red-500 text-red-800 rounded-r-lg">
+                                <span class="font-bold">EO Limits:</span> Essential Oil (EO) limit is **≤1%**. Avoid strong oils (cinnamon, clove). Be cautious with phototoxic citrus oils.
+                            </li>
+                             <li class="p-3 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 rounded-r-lg">
+                                <span class="font-bold">Sanitization:</span> Adult supervision, gloves, and goggles are required. All tools must be sanitized with **70% alcohol**.
+                            </li>
+                            <li class="p-3 bg-blue-100 border-l-4 border-blue-500 text-blue-800 rounded-r-lg">
+                                <span class="font-bold">Vit E is NOT a Preservative:</span> Vitamin E is an **antioxidant** to prevent oil rancidity. It does not kill germs.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =================== -->
+            <!-- === METHODOLOGY === -->
+            <!-- =================== -->
+            <div id="method" class="tab-pane">
+                <h3 class="text-3xl font-semibold text-teal-800 mb-8">3. Methodology (How to Make)</h3>
+
+                <ol class="relative border-l border-gray-200">
+                    <!-- Step 1 -->
+                    <li class="mb-10 ml-8">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-teal-100 rounded-full -left-4 ring-8 ring-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-teal-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343m11.314 11.314a8 8 0 01-11.314-11.314m11.314 11.314L6.343 7.343" /></svg>
+                        </span>
+                        <h4 class="flex items-center mb-1 text-2xl font-semibold text-gray-900">Step 1: Melt</h4>
+                        <time class="block mb-2 text-sm font-normal leading-none text-gray-500 ui-font">Target: 70–80°C</time>
+                        <p class="mb-4 text-base font-normal text-gray-700">Combine **Wax** and **Carrier Oil** in a double boiler. Heat gently until fully melted.</p>
+                    </li>
+                    
+                    <!-- Step 2 -->
+                    <li class="mb-10 ml-8">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-teal-100 rounded-full -left-4 ring-8 ring-white">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-teal-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
+                        </span>
+                        <h4 class="flex items-center mb-1 text-2xl font-semibold text-gray-900">Step 2: Cool & Add Butter</h4>
+                        <p class="mb-4 text-base font-normal text-gray-700">Remove from heat. Add and stir in the **Shea Butter** (if used). Allow the mixture to cool for 1-2 minutes while stirring.</p>
+                    </li>
+
+                    <!-- Step 3 -->
+                    <li class="mb-10 ml-8">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-teal-100 rounded-full -left-4 ring-8 ring-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-teal-700" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" /></svg>
+                        </span>
+                        <h4 class="flex items-center mb-1 text-2xl font-semibold text-gray-900">Step 3: Add Additives</h4>
+                        <p class="mb-4 text-base font-normal text-gray-700">Add **Vitamin E**, **Herbal Extracts**, **Flavor/EO** (≤1%), and the pre-mixed **Color**.</p>
+                    </li>
+
+                    <!-- Step 4 -->
+                    <li class="mb-10 ml-8">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-teal-100 rounded-full -left-4 ring-8 ring-white">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-teal-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9M4 12v5h.582m15.356 2A8.001 8.001 0 004.582 17M12 8c2.21 0 4 1.79 4 4s-1.79 4-4 4-4-1.79-4-4 1.79-4 4-4z" /></svg>
+                        </span>
+                        <h4 class="flex items-center mb-1 text-2xl font-semibold text-gray-900">Step 4: Blend & Pour</h4>
+                        <p class="mb-4 text-base font-normal text-gray-700">Stir the mixture for 30-60 seconds to ensure everything is fully combined. Carefully pour into your sanitized lip tubes or tins.</p>
+                    </li>
+
+                    <!-- Step 5 -->
+                    <li class="mb-6 ml-8">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-teal-100 rounded-full -left-4 ring-8 ring-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-teal-700" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+
+                        </span>
+                        <h4 class="flex items-center mb-1 text-2xl font-semibold text-gray-900">Step 5: Set & Label</h4>
+                        <time class="block mb-2 text-sm font-normal leading-none text-gray-500 ui-font">Time: 15–30 minutes</time>
+                        <p class="mb-4 text-base font-normal text-gray-700">Label your samples (A, B, C). Allow them to solidify completely at room temperature. Do not chill rapidly (e.g., in a freezer).</p>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- ========================= -->
+            <!-- === TESTING & EVALUATION === -->
+            <!-- ========================= -->
+            <div id="testing" class="tab-pane">
+                <h3 class="text-3xl font-semibold text-teal-800 mb-6">4. Measurement & Evaluation</h3>
+                
+                <!-- Metrics -->
+                <h4 class="text-xl font-semibold text-gray-700 mb-3 ui-font">A. Measurement Metrics</h4>
+                <p class="text-base mb-4">Test your samples (A, B, C) using these objective measurements.</p>
+                <div class="overflow-x-auto rounded-lg border border-gray-200 mb-8">
+                    <table class="w-full min-w-[600px]">
+                        <thead class="bg-gray-50 ui-font">
+                            <tr>
+                                <th class="p-3 text-left text-sm font-semibold text-gray-600">Metric</th>
+                                <th class="p-3 text-left text-sm font-semibold text-gray-600">Unit</th>
+                                <th class="p-3 text-left text-sm font-semibold text-gray-600">Assessment</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr><td class="p-3 font-semibold">Hardness (dent depth)</td><td class="p-3">mm</td><td class="p-3">Measures firmness (lower 'mm' = harder)</td></tr>
+                            <tr><td class="p-3 font-semibold">Spreadability (glide)</td><td class="p-3">cm</td><td class="p-3">Measures ease of application</td></tr>
+                            <tr><td class="p-3 font-semibold">Softening Temp</td><td class="p-3">$^\circ\text{C}$</td><td class="p-3">Measures stability against heat</td></tr>
+                            <tr><td class="p-3 font-semibold">Yield per tube</td><td class="p-3">g</td><td class="p-3">Measures quantity of final product</td></tr>
+                            <tr><td class="p-3 font-semibold">Fragrance strength</td><td class="p-3">1–5 scale</td><td class="p-3">Subjective rating of scent</td></tr>
+                            <tr><td class="p-3 font-semibold">Appearance even?</td><td class="p-3">Y / N</td><td class="p-3">Objective check for uniform color</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Decision Rule -->
+                    <div>
+                        <h4 class="text-xl font-semibold text-gray-700 mb-3 ui-font">B. Decision Rule</h4>
+                        <div class="bg-green-100 border-l-4 border-green-500 text-green-800 p-4 rounded-r-lg h-full">
+                            <h5 class="font-bold text-lg ui-font">The Best Formula Must Have:</h5>
+                            <ul class="list-disc list-inside mt-2">
+                                <li>Comfortable glide/spreadability.</li>
+                                <li>Good stability (hardness).</li>
+                                <li>Even color (not grainy or spotty).</li>
+                                <li>High panel preference / "liked" score.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Label Requirements -->
+                    <div>
+                        <h4 class="text-xl font-semibold text-gray-700 mb-3 ui-font">C. Product Labeling</h4>
+                        <div class="bg-gray-100 border-l-4 border-gray-500 text-gray-800 p-4 rounded-r-lg h-full">
+                            <h5 class="font-bold text-lg ui-font">Final Label Must Include:</h5>
+                            <ul class="list-disc list-inside mt-2">
+                                <li>Product Name</li>
+                                <li>Full Ingredient List</li>
+                                <li>Batch Number & Date</li>
+                                <li>Allergens (e.g., coconut, peppermint)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- === JAVASCRIPT for TABS === -->
+    <script>
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabPanes = document.querySelectorAll('.tab-pane');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Deactivate all
+                tabButtons.forEach(b => b.classList.remove('active'));
+                tabPanes.forEach(p => p.classList.remove('active'));
+
+                // Activate clicked
+                button.classList.add('active');
+                document.getElementById(button.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
